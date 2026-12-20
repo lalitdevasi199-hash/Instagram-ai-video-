@@ -1,0 +1,54 @@
+# AutoReels AI settings. You can edit this file from the GitHub mobile website
+# (open the file > pencil icon > Commit changes).
+
+niche: "surprising facts, science, technology, space, nature, history, psychology, how things work"
+audience: "curious viewers in India and worldwide, ages 16-40"
+timezone: "Asia/Kolkata"          # decides what "today" means for the one-post-per-day guard
+posts_per_day: 1
+
+# Languages the AI may choose from. language_mode: auto | en | hi
+languages: ["en", "hi"]
+language_mode: auto
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  min_seconds: 15
+  max_seconds: 30
+
+# Edge TTS voices (free). One is picked per video.
+voices:
+  en: ["en-US-AndrewNeural", "en-US-AriaNeural", "en-GB-RyanNeural"]
+  hi: ["hi-IN-MadhurNeural", "hi-IN-SwaraNeural"]
+tts_rate: "+6%"
+
+# Fonts used by subtitles (installed on the GitHub runner by the workflow).
+fonts:
+  en: "DejaVu Sans"
+  hi: "Noto Sans Devanagari"
+
+hashtags:
+  count: 5                          # Instagram recommends a few relevant tags; raise if you like
+  always_include: []                # e.g. ["#facts"]
+
+music:
+  volume: 0.10                      # 0 disables background music
+  use_user_tracks: true             # picks a random file from assets/music/ if you add some
+
+topic_sources: ["wikipedia", "google_trends", "hacker_news"]
+trends_geo: ["IN", "US"]
+avoid:                              # topics the AI must stay away from
+  - "politics and elections"
+  - "religion"
+  - "deaths, tragedies, crimes, violence"
+  - "medical, legal or financial advice"
+  - "unverified rumours or conspiracy theories"
+
+publishing:
+  share_to_feed: true
+  max_attempts_per_job: 3           # a failed job is retried on later runs, then parked as "dead"
+  media_host: "raw"                 # where Instagram downloads the file from: raw (GitHub raw URL)
+
+notify:
+  on_success: false                 # failures always notify (ntfy and/or Telegram, if configured)

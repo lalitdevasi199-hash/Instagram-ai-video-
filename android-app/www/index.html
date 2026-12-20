@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AutoReels Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>🎬 AutoReels Control</header>
+  <main>
+    <section id="tab-home">
+      <div class="card"><h3>Aaj ki halat</h3><div id="today">Loading…</div><div id="token" class="mut"></div></div>
+      <div class="card"><h3>Auto-posting (roz ka schedule)</h3>
+        <div id="sched" class="mut">…</div>
+        <div class="row" style="margin-top:8px"><button class="sec" id="btn-sched">ON / OFF badlo</button></div></div>
+      <div class="card"><h3>Chalao</h3>
+        <div class="row">
+          <button data-act="doctor" class="sec">🩺 Doctor (check)</button>
+          <button data-act="dry" class="sec">🎞️ Dry run (post nahi)</button>
+          <button data-act="post">🚀 Abhi post karo</button>
+          <button data-act="refresh" class="sec">🔑 Token refresh</button>
+        </div>
+        <div class="mut" style="margin-top:8px">Dry run ka video: GitHub → Actions → run → Artifacts.</div></div>
+      <div class="card"><h3>Recent runs</h3><div id="runs">…</div></div>
+      <div class="row"><button class="sec" id="btn-reload">↻ Refresh</button></div>
+    </section>
+
+    <section id="tab-posts" class="hidden">
+      <div class="card"><h3>Published Reels</h3><div id="posts">…</div></div>
+      <div class="card"><h3>Recent failures</h3><div id="fails">…</div></div>
+    </section>
+
+    <section id="tab-config" class="hidden">
+      <div class="card"><h3>config.yaml</h3>
+        <div class="mut">Niche, language, hashtags, length… badalke Save karo. Galat YAML se run fail ho sakta hai.</div>
+        <textarea id="cfg" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:8px"><button id="btn-cfg-save">💾 Save</button><button class="sec" id="btn-cfg-load">Reload</button></div></div>
+    </section>
+
+    <section id="tab-settings" class="hidden">
+      <div class="card"><h3>GitHub connection</h3>
+        <label>Repository (username/repo)</label><input id="repo" autocapitalize="none" autocomplete="off" placeholder="username/repo-name">
+        <label>GitHub token (fine-grained)</label><input id="token-in" type="password" autocomplete="off" placeholder="github_pat_…">
+        <div class="mut" style="margin-top:8px">Token sirf sirf is repo ke liye banao: Actions = Read &amp; write, Contents = Read &amp; write, Metadata = Read. Ye token sirf is phone mein save hota hai.</div>
+        <div class="row" style="margin-top:10px"><button id="btn-save">Save &amp; test</button><button class="danger" id="btn-clear">Token hatao</button></div></div>
+      <div class="card"><h3>Timezone (aaj ke post ginne ke liye)</h3><input id="tz" placeholder="Asia/Kolkata"></div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <nav>
+    <button data-tab="home" class="on">🏠 Home</button>
+    <button data-tab="posts">📋 Posts</button>
+    <button data-tab="config">⚙️ Config</button>
+    <button data-tab="settings">🔐 Settings</button>
+  </nav>
+  <script src="lib.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

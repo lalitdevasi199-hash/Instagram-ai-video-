@@ -1,0 +1,6 @@
+{
+  "appId": "com.autoreels.control",
+  "appName": "AutoReels Control",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

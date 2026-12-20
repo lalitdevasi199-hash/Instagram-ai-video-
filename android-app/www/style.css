@@ -1,0 +1,23 @@
+:root { --bg:#0f1115; --card:#181b22; --line:#262b36; --txt:#e8eaf0; --mut:#8b93a7; --ok:#3ecf8e; --bad:#ff6b6b; --warn:#f5b942; --acc:#6c8cff; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin:0; background:var(--bg); color:var(--txt); font:16px/1.45 system-ui, sans-serif; }
+body { padding: env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom)); }
+header { padding:14px 16px 6px; font-weight:700; font-size:20px; }
+main { padding: 0 12px 12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:10px 0; }
+.card h3 { margin:0 0 8px; font-size:15px; color:var(--mut); font-weight:600; }
+.row { display:flex; gap:8px; flex-wrap:wrap; }
+button { background:var(--acc); color:#fff; border:0; border-radius:10px; padding:12px 14px; font-size:15px; font-weight:600; flex:1 1 140px; }
+button.sec { background:#2a3040; } button.danger { background:#b3433f; }
+button:disabled { opacity:.5; }
+input, textarea { width:100%; background:#10131a; color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:11px; font:inherit; }
+textarea { min-height:55vh; font:13px/1.4 ui-monospace, monospace; }
+label { display:block; margin:10px 0 4px; color:var(--mut); font-size:13px; }
+.item { padding:10px 0; border-top:1px solid var(--line); } .item:first-child { border-top:0; }
+.item a { color:var(--acc); text-decoration:none; }
+.mut { color:var(--mut); font-size:13px; } .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+nav { position:fixed; left:0; right:0; bottom:0; display:flex; background:#12151c; border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+nav button { background:transparent; color:var(--mut); border-radius:0; padding:14px 4px; flex:1; font-size:13px; }
+nav button.on { color:#fff; border-top:2px solid var(--acc); }
+.toast { position:fixed; left:12px; right:12px; bottom:84px; background:#222838; border:1px solid var(--line); border-radius:12px; padding:12px; display:none; z-index:9; }
+.hidden { display:none; }

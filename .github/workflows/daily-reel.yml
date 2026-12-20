@@ -1,0 +1,105 @@
+name: Daily Reel
+
+on:
+  schedule:
+    # GitHub cron is UTC and can start 5-30+ minutes late. 12:30 UTC = 18:00 IST.
+    - cron: "30 12 * * *"
+    # Safety net 4h later: does nothing if today's Reel is already posted, otherwise retries the failed job.
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Make the video but do NOT post (download it from Artifacts to preview)"
+        type: boolean
+        default: false
+      force:
+        description: "Post even if a Reel was already posted today"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # commit history + push the temporary `media` branch
+  issues: write     # open an Issue when something fails (shows in GitHub mobile app)
+
+concurrency:
+  group: autoreels
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install FFmpeg, fonts, espeak
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core espeak-ng
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Create and publish the Reel
+        id: run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          python -m autoreels run $ARGS
+
+      - name: Save history and logs to the repo
+        if: always() && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "autoreels-bot"
+          git config user.email "autoreels-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "chore(data): update reel history [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          echo "::error::could not push data changes"; exit 1
+
+      - name: Keep video + job files for inspection
+        if: failure() || github.event.inputs.dry_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: autoreels-output
+          path: |
+            out/**/reel.mp4
+            data/jobs/*.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Open or update a GitHub Issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          BODY="AutoReels failed. Run: ${RUN_URL}"$'\n\n'"Open the run > the failed step for the error. Failed jobs are saved and retried automatically."
+          EXISTING=$(gh issue list --state open --search "AutoReels failure in:title" --json number --jq '.[0].number' || true)
+          if [ -n "$EXISTING" ]; then gh issue comment "$EXISTING" --body "$BODY"
+          else gh issue create --title "AutoReels failure" --body "$BODY"; fi

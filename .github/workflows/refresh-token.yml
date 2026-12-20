@@ -1,0 +1,43 @@
+name: Refresh Instagram token
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"      # every Monday; tokens last 60 days, refresh keeps them alive
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autoreels
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Refresh token
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python -m autoreels refresh-token
+      - name: Save token status (expiry date only, never the token)
+        if: always()
+        run: |
+          git config user.name "autoreels-bot"
+          git config user.email "autoreels-bot@users.noreply.github.com"
+          git add data/token_status.json || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(data): token status [skip ci]"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
