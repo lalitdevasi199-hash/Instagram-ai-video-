@@ -74,7 +74,7 @@ def run_doctor(cfg: Config) -> list[tuple[str, bool, str]]:
         ig = InstagramClient(cfg.secret("IG_USER_ID"), cfg.secret("IG_ACCESS_TOKEN"), base=cfg.ig_graph_base, version=cfg.ig_api_version)
         acc = ig.account()
         lim = ig.publishing_limit()
-        return f"@{acc.get('username')} ({acc.get('account_type')}); publishing quota used: {lim.get('quota_usage', '?')}"
+        return f"@{acc.get('username')}; publishing quota used: {lim.get('quota_usage', '?')}"
     _check(res, "Instagram login + publishing quota", ig_ok)
 
     def repo_public():

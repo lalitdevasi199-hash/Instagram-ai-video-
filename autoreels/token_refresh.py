@@ -59,8 +59,14 @@ def run_refresh(cfg) -> dict:
     token = cfg.secret("IG_ACCESS_TOKEN")
     if not token:
         raise FatalError("IG_ACCESS_TOKEN secret is missing")
-    new, ttl = refresh_ig_token(token, cfg.ig_graph_base)
     status_path: Path = cfg.data_dir / "token_status.json"
+    if cfg.ig_token_never_expires:
+        status = {"refreshed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "expires_at": None, "never_expires": True, "persisted": True}
+        write_json(status_path, status)
+        log.info("Unified Login system-user token never expires: nothing to refresh")
+        return status
+    new, ttl = refresh_ig_token(token, cfg.ig_graph_base)
     expires = datetime.now(timezone.utc) + timedelta(seconds=ttl)
     persisted = new == token  # same string: the refresh simply extended its lifetime
     pat, repo = cfg.secret("GH_PAT"), cfg.repo

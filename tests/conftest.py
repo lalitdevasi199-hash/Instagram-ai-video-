@@ -178,8 +178,8 @@ class MockIG:
                     if path.endswith(suffix):
                         outer.fail_next.pop(i)
                         return self._json(status, obj)
-                if method == "GET" and path.endswith("/me"):
-                    return self._json(200, {"user_id": outer.uid, "username": "tester", "account_type": "CREATOR"})
+                if method == "GET" and path.endswith(f"/{outer.uid}") and "fields" in q:
+                    return self._json(200, {"id": outer.uid, "username": "tester"})
                 if method == "GET" and path.endswith("content_publishing_limit"):
                     return self._json(200, {"data": [{"quota_usage": 1, "config": {"quota_total": 50}}]})
                 if method == "GET" and path.endswith("refresh_access_token"):

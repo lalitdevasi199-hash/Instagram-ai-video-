@@ -9,8 +9,8 @@ no spaces or quotes around them.
 | `GROQ_API_KEY` | one of Gemini/Groq | Groq key (free tier, backup) | console.groq.com/keys |
 | `PEXELS_API_KEY` | strongly recommended | stock footage; without it you only get gradient backgrounds | pexels.com/api |
 | `PIXABAY_API_KEY` | optional | second footage source | pixabay.com/api/docs |
-| `IG_USER_ID` | yes | Instagram professional account ID (numbers) | Meta app dashboard > Instagram > API setup with Instagram login |
-| `IG_ACCESS_TOKEN` | yes | long-lived Instagram token (60 days) | same page > Generate token |
+| `IG_USER_ID` | yes | Instagram professional account ID (numbers) | Meta app dashboard > Use cases > Customise > API setup with Unified login > Generate access tokens (shown under the account name) |
+| `IG_ACCESS_TOKEN` | yes | system-user token for the account (Unified Login; never expires) | same page > Generate token (shown once) |
 | `GH_PAT` | recommended | lets the weekly workflow save a refreshed token | see below |
 | `NTFY_TOPIC` | recommended | long random topic for phone alerts | choose it; subscribe in the ntfy app |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | optional | Telegram alerts instead of/in addition to ntfy | @BotFather |

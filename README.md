@@ -18,15 +18,17 @@ So: do the setup below, run **Doctor**, then a **dry run**, then one real post, 
 
 ## Limits you should know
 
-* **Instagram needs a public URL for the video.** With Instagram Login, Meta documents publishing by `video_url` only.
+* **Instagram needs a public URL for the video.** Meta documents publishing by `video_url`.
   AutoReels pushes each video to a throw-away `media` branch of your repo and gives Instagram the
   `raw.githubusercontent.com` link. **Your repository must be public.** (Meta's file-upload route is documented
   only for Facebook Login, so it is not used.) If Instagram rejects that URL type, the run fails with a clear error.
 * **Meta developer app is required (free).** It needs a Facebook login to open developers.facebook.com
   (a normal profile is enough; **no Page**). Your Instagram account is added as a tester. Meta's screens change;
   follow the on-screen names and the docs link below if a label differs.
-* **Token lifetime is 60 days.** The weekly "Refresh Instagram token" workflow extends it. To save a changed token
-  automatically you need the optional `GH_PAT` secret; without it you may have to paste a new token every ~60 days.
+* **Token lifetime.** New Meta apps use *Unified Login* (host `graph.facebook.com`): the dashboard token is a system-user
+  token that Meta documents as never expiring, so the weekly refresh job just records that and does nothing. If you use the
+  older Instagram Login instead, set the variable/secret `IG_GRAPH_BASE=https://graph.instagram.com`; that token lasts
+  60 days and the weekly job refreshes it (saving it needs the optional `GH_PAT` secret).
 * **Instagram limits:** 50 API-posted items per 24 h (default here: 1/day).
 * **Free tiers change.** Gemini/Groq quotas and model names are changed by their owners. The code tries several
   model names; override with repo Variables `GEMINI_MODEL` / `GROQ_MODEL`. One run uses ~3-5 LLM calls.

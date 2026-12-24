@@ -72,11 +72,17 @@ class Config:
 
     @property
     def ig_api_version(self) -> str:
-        return self.secret("IG_API_VERSION") or "v25.0"
+        return self.secret("IG_API_VERSION") or "v27.0"
 
     @property
     def ig_graph_base(self) -> str:
-        return self.secret("IG_GRAPH_BASE") or "https://graph.instagram.com"
+        return self.secret("IG_GRAPH_BASE") or "https://graph.facebook.com"
+
+    @property
+    def ig_token_never_expires(self) -> bool:
+        """Unified Login (graph.facebook.com) tokens are system-user tokens that never expire; the old
+        Instagram Login tokens (graph.instagram.com) last 60 days and must be refreshed."""
+        return "graph.facebook.com" in self.ig_graph_base
 
     @property
     def repo(self) -> str:

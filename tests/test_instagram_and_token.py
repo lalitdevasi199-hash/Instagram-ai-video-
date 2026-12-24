@@ -134,3 +134,12 @@ def test_host_reachability_check(host, tmp_path):
     GitHubRawHost.wait_until_reachable(url, 2048, timeout=5)
     with pytest.raises(FatalError):
         GitHubRawHost.wait_until_reachable(host.base + "/missing.mp4", 10, timeout=1)
+
+
+def test_unified_login_token_is_not_refreshed(tmp_path):
+    from autoreels.config import load_config
+    from autoreels.token_refresh import run_refresh
+    cfg = load_config(env={"IG_ACCESS_TOKEN": "SUAT123456789", "AUTOREELS_DATA_DIR": str(tmp_path)})
+    assert cfg.ig_graph_base == "https://graph.facebook.com" and cfg.ig_token_never_expires
+    st = run_refresh(cfg)  # must not touch the network
+    assert st["never_expires"] is True and st["expires_at"] is None

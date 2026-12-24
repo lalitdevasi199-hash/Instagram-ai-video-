@@ -1,4 +1,4 @@
-"""Instagram API with Instagram Login (graph.instagram.com) - Reels publishing, no Facebook Page.
+"""Instagram API (Unified Login on graph.facebook.com by default; Instagram Login on graph.instagram.com via IG_GRAPH_BASE) - Reels publishing, no Facebook Page.
 
 Flow (per Meta docs): POST /{ig-id}/media (REELS + public video_url) -> poll status_code until FINISHED
 -> POST /{ig-id}/media_publish (creation_id). Limit: 50 API-published posts / 24h.
@@ -62,7 +62,7 @@ def classify(status: int, body: dict | None) -> Exception:
 
 
 class InstagramClient:
-    def __init__(self, user_id: str, token: str, *, base: str = "https://graph.instagram.com", version: str = "v25.0",
+    def __init__(self, user_id: str, token: str, *, base: str = "https://graph.facebook.com", version: str = "v27.0",
                  sleep: Callable[[float], None] = time.sleep, session: requests.Session | None = None):
         if not user_id or not token:
             raise FatalError("IG_USER_ID and IG_ACCESS_TOKEN are required")
@@ -113,7 +113,8 @@ class InstagramClient:
 
     # ---------- API ----------
     def account(self) -> dict:
-        return self._call("GET", "me", params={"fields": "user_id,username,account_type"})
+        # Unified Login tokens are not tied to "me"; always address the Instagram account by its ID.
+        return self._call("GET", f"{self.uid}", params={"fields": "id,username"})
 
     def publishing_limit(self) -> dict:
         data = self._call("GET", f"{self.uid}/content_publishing_limit", params={"fields": "quota_usage,config"})
