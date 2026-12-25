@@ -1,0 +1,130 @@
+{
+  "id": "20261225-185722-e17c39",
+  "status": "published",
+  "attempts": 1,
+  "stage": "done",
+  "topic": {
+    "title": "Why the internet has an official error code: 'I'm a teapot'",
+    "angle": "Created as an April Fools' joke in 1998, HTTP Error 418 remains a permanent web standard.",
+    "language": "hi",
+    "source": "HTTP",
+    "context": {
+      "title": "Hyper Text Coffee Pot Control Protocol",
+      "text": "The Hyper Text Coffee Pot Control Protocol (HTCPCP) is a facetious communication protocol for controlling, monitoring, and diagnosing coffee pots. As part of Internet Engineering Task Force's Request for Comments, RFC 2324 is published on 1 April 1998 as an April Fools' Day RFC, as part of an April Fools prank. An extension, HTCPCP-TEA, was published as RFC 7168 on 1 April 2014 to support brewing teas, also as an April Fools' Day RFC in error 418.\nIn June 2022, the IETF published RFC 9110 which included a change marking HTTP 418 as unused.",
+      "url": "https://en.wikipedia.org/wiki/Hyper_Text_Coffee_Pot_Control_Protocol"
+    }
+  },
+  "errors": [],
+  "updated_at": "2026-12-25T19:00:44Z",
+  "script": {
+    "title": "इंटरनेट का सबसे अजीब एरर कोड 418",
+    "language": "hi",
+    "style": "quirky tech history",
+    "scenes": [
+      {
+        "narration": "इंटरनेट पर एक आधिकारिक एरर कोड है, आई एम अ टीपॉट।",
+        "visual_query": "glowing computer screen"
+      },
+      {
+        "narration": "इसे एरर 418 कहते हैं।",
+        "visual_query": "boiling kettle steam"
+      },
+      {
+        "narration": "1 अप्रैल 1998 को इंटरनेट इंजीनियर्स ने यह अप्रैल फूल्स मजाक बनाया था।",
+        "visual_query": "typing vintage keyboard"
+      },
+      {
+        "narration": "मकसद था कि अगर कोई कॉफी मशीन से चाय मांगे, तो वह मना कर दे।",
+        "visual_query": "pouring hot coffee"
+      },
+      {
+        "narration": "एक दिन का यह प्रैंक हमेशा के लिए इंटरनेट का इतिहास बन गया।",
+        "visual_query": "server room blinking"
+      }
+    ]
+  },
+  "caption": {
+    "title": "इंटरनेट का सबसे अजीब एरर कोड 418",
+    "body": "HTTP Error 418 यानी I am a teapot इंटरनेट का सबसे अनोखा status code है।\n1998 में April Fools prank के तौर पर शुरू हुआ यह कोड आज official internet history बन चुका है।\nक्या आपको टेक की दुनिया के किसी और मजेदार easter egg के बारे में पता है?",
+    "hashtags": [
+      "#techfacts",
+      "#internetfacts",
+      "#error418",
+      "#httperror",
+      "#techtrivia"
+    ],
+    "keywords": [
+      "HTTP error 418 explained",
+      "I am a teapot error code",
+      "weird internet facts",
+      "April Fools tech history",
+      "HTTP status codes trivia"
+    ],
+    "text": "इंटरनेट का सबसे अजीब एरर कोड 418\n\nHTTP Error 418 यानी I am a teapot इंटरनेट का सबसे अनोखा status code है।\n1998 में April Fools prank के तौर पर शुरू हुआ यह कोड आज official internet history बन चुका है।\nक्या आपको टेक की दुनिया के किसी और मजेदार easter egg के बारे में पता है?\n\n#techfacts #internetfacts #error418 #httperror #techtrivia"
+  },
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "hi-IN-SwaraNeural",
+    "seconds": 25.9
+  },
+  "video": {
+    "seconds": 26.5,
+    "bytes": 11465364
+  },
+  "clips": [
+    {
+      "source": "pixabay",
+      "id": "39892",
+      "page_url": "https://pixabay.com/videos/id-39892/",
+      "creator": "AlexKopeykin",
+      "width": 1280,
+      "height": 720,
+      "duration": 15.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261225-185722-e17c39/clip_0.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "153663",
+      "page_url": "https://pixabay.com/videos/id-153663/",
+      "creator": "Engin_Akyurt",
+      "width": 2560,
+      "height": 1440,
+      "duration": 33.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261225-185722-e17c39/clip_1.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "25839",
+      "page_url": "https://pixabay.com/videos/id-25839/",
+      "creator": "padrinan",
+      "width": 2560,
+      "height": 1440,
+      "duration": 10.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261225-185722-e17c39/clip_2.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "31673",
+      "page_url": "https://pixabay.com/videos/id-31673/",
+      "creator": "kelvinreislavras",
+      "width": 1280,
+      "height": 720,
+      "duration": 12.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261225-185722-e17c39/clip_3.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "14900",
+      "page_url": "https://pixabay.com/videos/id-14900/",
+      "creator": "cipnt",
+      "width": 2560,
+      "height": 1440,
+      "duration": 24.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261225-185722-e17c39/clip_4.mp4"
+    }
+  ],
+  "video_url": "https://raw.githubusercontent.com/lalitdevasi199-hash/Instagram-ai-video-/media/20261225-185722-e17c39.mp4",
+  "container_id": "17969180352014304",
+  "media_id": "18124316360068860",
+  "permalink": "https://www.instagram.com/reel/DhYeoYHBa-E/"
+}
