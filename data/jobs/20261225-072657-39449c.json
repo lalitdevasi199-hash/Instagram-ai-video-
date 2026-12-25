@@ -1,0 +1,116 @@
+{
+  "id": "20261225-072657-39449c",
+  "status": "published",
+  "attempts": 1,
+  "stage": "done",
+  "topic": {
+    "title": "How elephants use water tanks at traffic lights",
+    "angle": "An intelligent elephant trapped on a transport lorry actually figured out how to open a nearby water tanker's valve to quench its thirst at a red light.",
+    "language": "hi",
+    "source": "யானை (லாரியில் ஏற்றிச் செல்லப்பட்டபோது சிக்னலில் நின்ற தண்ணீர் டேங்கரை திறந்து தாகம் தீர்த்த யானை)",
+    "context": {
+      "title": "Boeing KC-135 Stratotanker",
+      "text": "The Boeing KC-135 Stratotanker is an American military aerial refueling tanker aircraft that was developed from the Boeing 367-80 prototype, alongside the Boeing 707 airliner. It has a narrower fuselage and is shorter than the 707. Boeing gave the aircraft the internal designation of Model 717, with the number later assigned to a different Boeing aircraft. \nThe KC-135 was the United States Air Force's (USAF) first jet-powered refueling tanker; it replaced the KC-97 Stratofreighter. The KC-135 was initially tasked with refueling strategic bombers and was used extensively in the Vietnam War and later conflicts such as Operation Desert Storm and the Iran war to extend the range and endurance of US tactical fighters and bombers.\nThe KC-135 entered service with the USAF in 1957. It is one of nine military fixed-wing aircraft (six American, three Russian) with over 60 years of continuous service with its original operator. The KC-135 was supplemented by the larger McDonnell Douglas KC-10 Extender. Studies have concluded that many of the aircraft could be flown until 2030, although maintenance costs have greatly increased. The KC-135 is to be partially replaced by the Boeing KC-46 Pegasus.",
+      "url": "https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker"
+    }
+  },
+  "errors": [],
+  "updated_at": "2026-12-25T07:29:56Z",
+  "script": {
+    "title": "हाथी की गजब की बुद्धिमत्ता",
+    "language": "hi",
+    "style": "dramatic, fast-paced",
+    "scenes": [
+      {
+        "narration": "क्या एक हाथी ट्रैफिक सिग्नल पर पानी का जुगाड़ कर सकता है?",
+        "visual_query": "elephant transport truck"
+      },
+      {
+        "narration": "ट्रक में बंद एक प्यासे हाथी ने अपनी सूंड से पास खड़े टैंकर का वाल्व खोल लिया।",
+        "visual_query": "elephant drinking water"
+      },
+      {
+        "narration": "उसकी यह समझदारी देखकर सब हैरान रह गए।",
+        "visual_query": "curious crowd traffic"
+      },
+      {
+        "narration": "जानवरों की यह चतुराई साबित करती है कि वे कितने बुद्धिमान हैं।",
+        "visual_query": "smart animal wildlife"
+      }
+    ]
+  },
+  "caption": {
+    "title": "हाथी की गजब की बुद्धिमत्ता",
+    "body": "Wildlife intelligence captures a thirsty elephant opening a water tanker valve at a traffic signal. Animals prove their problem solving skills every single day. Have you ever witnessed such smart animal behavior in real life?",
+    "hashtags": [
+      "#wildlife",
+      "#animalintelligence",
+      "#elephant",
+      "#smartanimals",
+      "#naturelovers"
+    ],
+    "keywords": [
+      "elephant intelligence",
+      "smart elephant video",
+      "animals solving problems",
+      "elephant drinking water",
+      "wildlife moments India"
+    ],
+    "text": "हाथी की गजब की बुद्धिमत्ता\n\nWildlife intelligence captures a thirsty elephant opening a water tanker valve at a traffic signal. Animals prove their problem solving skills every single day. Have you ever witnessed such smart animal behavior in real life?\n\n#wildlife #animalintelligence #elephant #smartanimals #naturelovers"
+  },
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "hi-IN-SwaraNeural",
+    "seconds": 19.7
+  },
+  "video": {
+    "seconds": 20.3,
+    "bytes": 10077299
+  },
+  "clips": [
+    {
+      "source": "pixabay",
+      "id": "12714",
+      "page_url": "https://pixabay.com/videos/id-12714/",
+      "creator": "eroyka",
+      "width": 1280,
+      "height": 720,
+      "duration": 15.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261225-072657-39449c/clip_0.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "70877",
+      "page_url": "https://pixabay.com/videos/id-70877/",
+      "creator": "mds524680",
+      "width": 1920,
+      "height": 1080,
+      "duration": 12.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261225-072657-39449c/clip_1.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "1694",
+      "page_url": "https://pixabay.com/videos/id-1694/",
+      "creator": "Activedia",
+      "width": 1280,
+      "height": 720,
+      "duration": 20.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261225-072657-39449c/clip_2.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "46026",
+      "page_url": "https://pixabay.com/videos/id-46026/",
+      "creator": "robert_arangol",
+      "width": 1280,
+      "height": 720,
+      "duration": 15.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261225-072657-39449c/clip_3.mp4"
+    }
+  ],
+  "video_url": "https://raw.githubusercontent.com/lalitdevasi199-hash/Instagram-ai-video-/media/20261225-072657-39449c.mp4",
+  "container_id": "17969020029014304",
+  "media_id": "17924227146555742",
+  "permalink": "https://www.instagram.com/reel/DhXPkQWpGZ3/"
+}
