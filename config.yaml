@@ -8,7 +8,7 @@ posts_per_day: 1
 
 # Languages the AI may choose from. language_mode: auto | en | hi
 languages: ["en", "hi"]
-language_mode: auto
+language_mode: hi
 
 video:
   width: 1080
