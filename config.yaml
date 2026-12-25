@@ -36,7 +36,7 @@ music:
   volume: 0.10                      # 0 disables background music
   use_user_tracks: true             # picks a random file from assets/music/ if you add some
 
-topic_sources: ["wikipedia", "google_trends", "hacker_news"]
+topic_sources: ["wikipedia", "google_trends"]
 trends_geo: ["IN", "US"]
 avoid:                              # topics the AI must stay away from
   - "politics and elections"
