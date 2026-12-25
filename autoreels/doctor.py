@@ -46,14 +46,21 @@ def run_doctor(cfg: Config) -> list[tuple[str, bool, str]]:
         return f"LLM answered: {out}"
     _check(res, "Gemini/Groq LLM", llm_ok)
 
-    def pexels_ok():
-        key = cfg.secret("PEXELS_API_KEY")
-        if not key:
-            raise FatalError("PEXELS_API_KEY not set")
-        r = http("GET", "https://api.pexels.com/videos/search", headers={"Authorization": key},
-                 params={"query": "ocean", "per_page": 1, "orientation": "portrait"})
-        return f"{len(r.json().get('videos', []))} video found"
-    _check(res, "Pexels footage", pexels_ok)
+    def footage_ok():
+        pexels, pixabay = cfg.secret("PEXELS_API_KEY"), cfg.secret("PIXABAY_API_KEY")
+        if not (pexels or pixabay):
+            raise FatalError("no footage key: set PIXABAY_API_KEY (or PEXELS_API_KEY)")
+        found = []
+        if pexels:
+            r = http("GET", "https://api.pexels.com/videos/search", headers={"Authorization": pexels},
+                     params={"query": "ocean", "per_page": 1, "orientation": "portrait"})
+            found.append(f"Pexels: {len(r.json().get('videos', []))} video found")
+        if pixabay:
+            r = http("GET", "https://pixabay.com/api/videos/",
+                     params={"key": pixabay, "q": "ocean", "per_page": 3})
+            found.append(f"Pixabay: {len(r.json().get('hits', []))} video found")
+        return "; ".join(found)
+    _check(res, "Stock footage (Pexels/Pixabay)", footage_ok)
 
     def edge_ok():
         import edge_tts
