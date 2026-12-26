@@ -7,7 +7,10 @@ from __future__ import annotations
 
 import random
 import shutil
+import time
 import traceback
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
@@ -46,6 +49,28 @@ def _advice(exc: Exception) -> str:
     if isinstance(exc, IGBlocked):
         return "Instagram restricted the account or action. Open the Instagram app and check for notices."
     return "The job is saved and will be retried on the next scheduled run."
+
+
+def window_gate(cfg: Config, now: datetime | None = None) -> tuple[str, float]:
+    """Decide when a ready Reel may go live, so it posts when people are online.
+
+    Returns ("now", 0) inside the posting window, ("sleep", seconds) when the window opens soon enough to wait
+    inside this run, or ("defer", seconds) when it is too far away (the job is kept and a later run resumes it).
+    """
+    pub = cfg["publishing"]
+    post_time = pub.get("post_time")
+    if not post_time:
+        return "now", 0.0
+    hh, mm = (int(x) for x in str(post_time).split(":"))
+    now = now or datetime.now(ZoneInfo(cfg["timezone"]))
+    start = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    end = start + timedelta(hours=float(pub.get("post_window_hours", 3)))
+    if now < start:
+        wait = (start - now).total_seconds()
+        return ("sleep" if wait <= float(pub.get("max_wait_minutes", 300)) * 60 else "defer"), wait
+    if now <= end:
+        return "now", 0.0
+    return "defer", (start + timedelta(days=1) - now).total_seconds()
 
 
 def _new_job(cfg: Config, state: State, svc: Services) -> dict:
@@ -87,7 +112,7 @@ def _render_job(cfg: Config, svc: Services, job: dict, workdir: Path) -> Path:
     return out
 
 
-def _execute(cfg: Config, state: State, svc: Services, job: dict, *, publish: bool) -> None:
+def _execute(cfg: Config, state: State, svc: Services, job: dict, *, publish: bool, respect_window: bool = False) -> str | None:
     workdir = cfg.out_dir / job["id"]
     workdir.mkdir(parents=True, exist_ok=True)
     topic = job["topic"]
@@ -149,6 +174,22 @@ def _execute(cfg: Config, state: State, svc: Services, job: dict, *, publish: bo
 
     job["stage"] = "wait"
     ig.wait_until_finished(container_id)
+    if respect_window:
+        action, secs = window_gate(cfg)
+        if action == "defer":
+            job["status"] = "waiting"
+            job["stage"] = "waiting"
+            job["attempts"] = max(0, job["attempts"] - 1)  # waiting is not a failure
+            state.save_job(job)
+            log.info("Reel is ready; the posting window opens in %.1f h. Saved; a later run will publish it.", secs / 3600)
+            return "deferred"
+        if action == "sleep":
+            log.info("Reel is ready. Waiting %.0f min for the posting window (%s %s)...", secs / 60,
+                     cfg["publishing"]["post_time"], cfg["timezone"])
+            state.save_job(job)
+            end = time.time() + secs
+            while time.time() < end:
+                time.sleep(min(300, max(1, end - time.time())))
     job["stage"] = "publish"
     media_id = ig.publish(container_id, caption)
     job["media_id"] = media_id
@@ -172,7 +213,8 @@ def _finish(cfg: Config, state: State, svc: Services, job: dict, media_id: str, 
     shutil.rmtree(cfg.out_dir / job["id"], ignore_errors=True) if not cfg.env.get("AUTOREELS_KEEP_OUT") else None
 
 
-def run_once(cfg: Config, state: State, svc: Services, *, dry_run: bool = False, force: bool = False) -> dict:
+def run_once(cfg: Config, state: State, svc: Services, *, dry_run: bool = False, force: bool = False,
+             respect_window: bool = False) -> dict:
     """Run one pass. Returns {'status': 'published'|'rendered'|'skipped'|'failed', ...}."""
     require_binaries()
     max_attempts = cfg["publishing"]["max_attempts_per_job"]
@@ -194,7 +236,10 @@ def run_once(cfg: Config, state: State, svc: Services, *, dry_run: bool = False,
         job["attempts"] += 1
         job["status"] = "in_progress"
         state.save_job(job)
-        _execute(cfg, state, svc, job, publish=not dry_run)
+        outcome = _execute(cfg, state, svc, job, publish=not dry_run, respect_window=respect_window and not force)
+        if outcome == "deferred":
+            return {"status": "waiting", "job_id": job["id"], "title": job.get("script", {}).get("title", ""),
+                    "reason": "ready; waiting for the posting window"}
         return {"status": job["status"] if job["status"] in ("published", "rendered") else "rendered", "job_id": job["id"],
                 "permalink": job.get("permalink", ""), "title": job.get("script", {}).get("title", ""),
                 "video": str(cfg.out_dir / job["id"] / "reel.mp4") if dry_run else None}

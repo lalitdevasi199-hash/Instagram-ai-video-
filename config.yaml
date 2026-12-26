@@ -48,6 +48,9 @@ avoid:                              # topics the AI must stay away from
 publishing:
   share_to_feed: true
   max_attempts_per_job: 3           # a failed job is retried on later runs, then parked as "dead"
+  post_time: "19:30"                # best time to go live (in `timezone`). Reel is made earlier and held until then
+  post_window_hours: 3              # still post if the run starts up to 3 h after post_time
+  max_wait_minutes: 300             # longest a single run will wait before handing over to the next run
   media_host: "raw"                 # where Instagram downloads the file from: raw (GitHub raw URL)
 
 notify:

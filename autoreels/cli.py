@@ -48,9 +48,9 @@ def cmd_run(args) -> int:
         notify(cfg, "AutoReels: setup problem", redact(str(e)), priority="high", tags=["warning"])
         _summary(f"### AutoReels\n:x: Setup problem: {redact(str(e))}")
         return 1
-    result = run_once(cfg, state, svc, dry_run=args.dry_run, force=args.force)
+    result = run_once(cfg, state, svc, dry_run=args.dry_run, force=args.force, respect_window=args.respect_window)
     log.info("Result: %s", result)
-    icon = {"published": ":white_check_mark:", "rendered": ":movie_camera:", "skipped": ":zzz:", "failed": ":x:"}.get(result["status"], "")
+    icon = {"published": ":white_check_mark:", "rendered": ":movie_camera:", "skipped": ":zzz:", "waiting": ":hourglass:", "failed": ":x:"}.get(result["status"], "")
     _summary(f"### AutoReels {icon} {result['status']}\n"
              f"- Title: {result.get('title', '')}\n- Link: {result.get('permalink', '')}\n- Details: {result.get('reason') or result.get('error') or ''}")
     return 1 if result["status"] == "failed" else 0
@@ -109,6 +109,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="create and publish today's Reel")
     r.add_argument("--dry-run", action="store_true", help="make the video but do not publish or change history")
+    r.add_argument("--respect-window", action="store_true", help="hold a ready Reel until the best posting time (publishing.post_time)")
     r.add_argument("--force", action="store_true", help="ignore the posts-per-day guard")
     r.set_defaults(fn=cmd_run)
     d = sub.add_parser("doctor", help="check keys, tools and connectivity")

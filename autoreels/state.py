@@ -83,7 +83,7 @@ class State:
 
     def pending_job(self, max_attempts: int) -> dict | None:
         """Oldest unfinished job that still has attempts left."""
-        for j in self.list_jobs(("new", "failed", "in_progress")):
+        for j in self.list_jobs(("new", "failed", "in_progress", "waiting")):
             if j.get("attempts", 0) < max_attempts:
                 return j
         return None

@@ -2,10 +2,11 @@ name: Daily Reel
 
 on:
   schedule:
-    # GitHub cron is UTC and can start 5-30+ minutes late. 12:30 UTC = 18:00 IST.
-    - cron: "30 12 * * *"
-    # Safety net 4h later: does nothing if today's Reel is already posted, otherwise retries the failed job.
-    - cron: "30 16 * * *"
+    # GitHub cron is UTC and can start HOURS late. So these start early: the Reel is made, then held until
+    # publishing.post_time in config.yaml (19:30 IST). Whichever run lands first does the work; the rest skip.
+    - cron: "7 8 * * *"
+    - cron: "37 10 * * *"
+    - cron: "7 12 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -28,7 +29,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
 
@@ -66,6 +67,7 @@ jobs:
           ARGS=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ "${{ github.event.inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS="$ARGS --respect-window"; fi
           python -m autoreels run $ARGS
 
       - name: Save history and logs to the repo

@@ -26,7 +26,8 @@ DEFAULTS: dict[str, Any] = {
     "topic_sources": ["wikipedia", "google_trends", "hacker_news"],
     "trends_geo": ["US"],
     "avoid": [],
-    "publishing": {"share_to_feed": True, "max_attempts_per_job": 3, "media_host": "raw"},
+    "publishing": {"share_to_feed": True, "max_attempts_per_job": 3, "media_host": "raw", "post_time": None,
+                   "post_window_hours": 3, "max_wait_minutes": 300},
     "notify": {"on_success": False},
 }
 
@@ -100,6 +101,11 @@ def load_config(path: Path | None = None, env: dict[str, str] | None = None) -> 
         raise ValueError("config.yaml: video.min_seconds/max_seconds must satisfy 5 <= min < max <= 90")
     if data["language_mode"] not in ("auto", "en", "hi"):
         raise ValueError("config.yaml: language_mode must be auto, en or hi")
+    pt = data["publishing"].get("post_time")
+    if pt:
+        import re as _re
+        if not _re.fullmatch(r"([01]?\d|2[0-3]):[0-5]\d", str(pt)):
+            raise ValueError('config.yaml: publishing.post_time must look like "19:30"')
     cfg = Config(data=data)
     if env is not None:
         cfg.env = env
