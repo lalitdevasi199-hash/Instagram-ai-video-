@@ -2,11 +2,10 @@ name: Daily Reel
 
 on:
   schedule:
-    # GitHub cron is UTC and can start HOURS late. So these start early: the Reel is made, then held until
-    # publishing.post_time in config.yaml (19:30 IST). Whichever run lands first does the work; the rest skip.
-    - cron: "7 8 * * *"
-    - cron: "37 10 * * *"
-    - cron: "7 12 * * *"
+    # GitHub cron is UTC, can start HOURS late and sometimes DROPS runs. So there are many attempts, one every hour
+    # from 09:37 IST. The Reel is made, then held until publishing.post_time in config.yaml (19:30 IST).
+    # Whichever run lands first does the work; every other run sees "already done" and exits in a minute.
+    - cron: "7 4-13 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
