@@ -1,0 +1,130 @@
+{
+  "id": "20261228-150632-6d5480",
+  "status": "published",
+  "attempts": 1,
+  "stage": "done",
+  "topic": {
+    "title": "Why Home Alone was originally titled 'High Risk'",
+    "angle": "Before becoming a legendary Christmas blockbuster, the iconic movie had a completely different and surprisingly serious name.",
+    "language": "hi",
+    "source": "Home Alone (1990 film by Chris Columbus)",
+    "context": {
+      "title": "Alone Australia",
+      "text": "Alone Australia is an Australian survival reality television competition series on SBS which premiered on 29 March 2023. It follows the self-documented daily struggles of 10 individuals as they survive alone in the wilderness for as long as possible using a limited amount of survival equipment. The participants are isolated from each other and all other humans, with the participants having to self-document and film their experiences themselves. They may \"tap out\" at any time or be removed due to failing a medical check-in. The contestant who remains the longest wins a grand prize of $250,000.\nIn early 2022, an Australian version was announced by SBS following the success of the American version on the network and its streaming counterpart SBS On Demand. The series is produced by ITV Studios Australia, with the first season taking place around a remote lake in Tasmania's West Coast during winter 2022. The American version of the show also airs on Pay-TV channel A&E via Foxtel. An Alone pop-up channel began broadcasting on Foxtel on 24 February 2023 and ceased broadcasting on 20 March 2023.\nThe first season was won by Gina Chick after surviving 67 days alone, making her only the second...",
+      "url": "https://en.wikipedia.org/wiki/Alone_Australia"
+    }
+  },
+  "errors": [],
+  "updated_at": "2026-12-28T15:09:02Z",
+  "script": {
+    "title": "अकेले जंगल में सर्वाइवल का रोमांच",
+    "language": "hi",
+    "style": "mysterious, intense",
+    "scenes": [
+      {
+        "narration": "दस लोग और सिर्फ सर्वाइवल का सामान",
+        "visual_query": "dense green forest"
+      },
+      {
+        "narration": "तस्मानिया के जंगल में बिना किसी इंसान के अकेले",
+        "visual_query": "isolated snowy lake"
+      },
+      {
+        "narration": "कैमरा खुद ही रिकॉर्ड करना होता है हर पल",
+        "visual_query": "person holding camera"
+      },
+      {
+        "narration": "जिना चिक ने अकेले सड़सठ दिन बिताए",
+        "visual_query": "fire in wilderness"
+      },
+      {
+        "narration": "आखिरकार जीते ढाई लाख डॉलर का इनाम",
+        "visual_query": "happy survivor outdoors"
+      }
+    ]
+  },
+  "caption": {
+    "title": "अकेले जंगल में सर्वाइवल का रोमांच",
+    "body": "अकेले जंगल में सर्वाइवल का रोमांच देखने के लिए यह वीडियो पूरा देखें। तस्मानिया के घने जंगलों में बिना किसी मदद के रहना किसी चुनौती से कम नहीं है। क्या आप कभी ऐसे खतरनाक एडवेंचर का हिस्सा बनना चाहेंगे?",
+    "hashtags": [
+      "#survival",
+      "#adventure",
+      "#tasmania",
+      "#wilderness",
+      "#survivalchallenge"
+    ],
+    "keywords": [
+      "solo survival challenge",
+      "Tasmania wilderness survival",
+      "extreme survival show",
+      "forest survival adventure",
+      "survival prize money"
+    ],
+    "text": "अकेले जंगल में सर्वाइवल का रोमांच\n\nअकेले जंगल में सर्वाइवल का रोमांच देखने के लिए यह वीडियो पूरा देखें। तस्मानिया के घने जंगलों में बिना किसी मदद के रहना किसी चुनौती से कम नहीं है। क्या आप कभी ऐसे खतरनाक एडवेंचर का हिस्सा बनना चाहेंगे?\n\n#survival #adventure #tasmania #wilderness #survivalchallenge"
+  },
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "hi-IN-MadhurNeural",
+    "seconds": 14.83
+  },
+  "video": {
+    "seconds": 15.43,
+    "bytes": 10822814
+  },
+  "clips": [
+    {
+      "source": "pixabay",
+      "id": "229521",
+      "page_url": "https://pixabay.com/videos/id-229521/",
+      "creator": "xBriantcx",
+      "width": 1440,
+      "height": 2560,
+      "duration": 18.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-150632-6d5480/clip_0.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "7328",
+      "page_url": "https://pixabay.com/videos/id-7328/",
+      "creator": "invisiblepower",
+      "width": 1280,
+      "height": 720,
+      "duration": 28.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-150632-6d5480/clip_1.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "147560",
+      "page_url": "https://pixabay.com/videos/id-147560/",
+      "creator": "ukesh012h",
+      "width": 720,
+      "height": 1280,
+      "duration": 17.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-150632-6d5480/clip_2.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "24414",
+      "page_url": "https://pixabay.com/videos/id-24414/",
+      "creator": "jurikivit",
+      "width": 1280,
+      "height": 720,
+      "duration": 59.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-150632-6d5480/clip_3.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "253998",
+      "page_url": "https://pixabay.com/videos/id-253998/",
+      "creator": "iddea_photo",
+      "width": 1440,
+      "height": 2560,
+      "duration": 9.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-150632-6d5480/clip_4.mp4"
+    }
+  ],
+  "video_url": "https://raw.githubusercontent.com/lalitdevasi199-hash/Instagram-ai-video-/media/20261228-150632-6d5480.mp4",
+  "container_id": "17969970573014304",
+  "media_id": "18045768854847268",
+  "permalink": "https://www.instagram.com/reel/Dhfyf0eK3DG/"
+}
