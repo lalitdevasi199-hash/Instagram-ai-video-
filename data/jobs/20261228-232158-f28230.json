@@ -1,0 +1,133 @@
+{
+  "id": "20261228-232158-f28230",
+  "status": "waiting",
+  "attempts": 0,
+  "stage": "waiting",
+  "topic": {
+    "title": "How a wild orangutan treated its own wound with medicinal plants",
+    "angle": "Scientists observed a wild orangutan chewing a known medicinal plant into a paste and bandaging its facial wound until it healed completely.",
+    "language": "hi",
+    "source": "Ah Meng",
+    "context": {
+      "title": "Orangutan",
+      "text": "Orangutans are great apes native to the rainforests of Indonesia and Malaysia. They are now found only in parts of Borneo and Sumatra, but during the Pleistocene they ranged throughout Southeast Asia and South China. Classified in the genus Pongo, orangutans were originally considered to be one species. In 1996, they were divided into two species: the Bornean orangutan (P. pygmaeus, with three subspecies) and the Sumatran orangutan (P. abelii); a third species, the Tapanuli orangutan (P. tapanuliensis), was identified definitively in 2017. The orangutans are the only surviving members of the subfamily Ponginae, which diverged genetically from the other hominids (gorillas, chimpanzees, and humans) between 19.3 and 15.7 million years ago.\nThe most arboreal of the great apes, orangutans spend most of their time in trees. They have proportionally long arms and short legs, and have reddish-brown hair covering their bodies. Dominant adult males develop distinctive cheek pads or flanges and make long calls that attract females and intimidate rivals; younger subordinate males do not and more resemble adult females. Orangutans are the most solitary of the great apes: social bonds occur primarily...",
+      "url": "https://en.wikipedia.org/wiki/Orangutan"
+    }
+  },
+  "errors": [],
+  "updated_at": "2026-12-28T23:25:58Z",
+  "script": {
+    "title": "जंगली orangutan ने किया खुद का इलाज",
+    "language": "hi",
+    "style": "mysterious, engaging",
+    "scenes": [
+      {
+        "narration": "क्या जंगल के जीव अपनी चोट खुद ठीक कर सकते हैं?",
+        "visual_query": "dense rainforest aerial"
+      },
+      {
+        "narration": "वैज्ञानिकों ने एक हैरान करने वाली घटना देखी।",
+        "visual_query": "scientist looking binoculars"
+      },
+      {
+        "narration": "एक नर ओरंगुटान ने औषधीय पौधों को चबाया।",
+        "visual_query": "wild orangutan eating leaves"
+      },
+      {
+        "narration": "उसने इस लेप को अपने चेहरे के घाव पर लगाया।",
+        "visual_query": "orangutan touching face"
+      },
+      {
+        "narration": "कुछ ही दिनों में उसका घाव पूरी तरह भर गया।",
+        "visual_query": "healthy orangutan tree"
+      },
+      {
+        "narration": "प्रकृति के पास इलाज का अपना ही विज्ञान है।",
+        "visual_query": "lush green jungle"
+      }
+    ]
+  },
+  "caption": {
+    "title": "जंगली orangutan ने किया खुद का इलाज",
+    "body": "Scientists ने पहली बार एक wild orangutan को medicinal plants से अपना घाव ठीक करते देखा।\nउसने पौधे को चबाकर paste बनाया और चेहरे की गहरी चोट पर लगाया, जिससे घाव पूरी तरह भर गया।\nक्या आपको लगता है कि जानवरों को कुदरती दवाओं की समझ इंसानों से भी पहले से है?",
+    "hashtags": [
+      "#wildlife",
+      "#sciencefacts",
+      "#orangutan",
+      "#animalbehavior",
+      "#naturalmedicine"
+    ],
+    "keywords": [
+      "orangutan self medication with plants",
+      "wild animal treating wound",
+      "orangutan using medicinal plant",
+      "animal intelligence facts",
+      "how animals heal themselves"
+    ],
+    "text": "जंगली orangutan ने किया खुद का इलाज\n\nScientists ने पहली बार एक wild orangutan को medicinal plants से अपना घाव ठीक करते देखा।\nउसने पौधे को चबाकर paste बनाया और चेहरे की गहरी चोट पर लगाया, जिससे घाव पूरी तरह भर गया।\nक्या आपको लगता है कि जानवरों को कुदरती दवाओं की समझ इंसानों से भी पहले से है?\n\n#wildlife #sciencefacts #orangutan #animalbehavior #naturalmedicine"
+  },
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "hi-IN-SwaraNeural",
+    "seconds": 23.69
+  },
+  "video": {
+    "seconds": 24.3,
+    "bytes": 8178996
+  },
+  "clips": [
+    null,
+    {
+      "source": "pixabay",
+      "id": "262188",
+      "page_url": "https://pixabay.com/videos/id-262188/",
+      "creator": "Kost9n4",
+      "width": 2730,
+      "height": 1439,
+      "duration": 14.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-232158-f28230/clip_1.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "326081",
+      "page_url": "https://pixabay.com/videos/id-326081/",
+      "creator": "asifsharif",
+      "width": 1440,
+      "height": 2560,
+      "duration": 10.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-232158-f28230/clip_2.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "84005",
+      "page_url": "https://pixabay.com/videos/id-84005/",
+      "creator": "Oliver_GR",
+      "width": 1280,
+      "height": 720,
+      "duration": 18.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-232158-f28230/clip_3.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "82602",
+      "page_url": "https://pixabay.com/videos/id-82602/",
+      "creator": "TPMotion",
+      "width": 2560,
+      "height": 1440,
+      "duration": 54.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-232158-f28230/clip_4.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "44791",
+      "page_url": "https://pixabay.com/videos/id-44791/",
+      "creator": "TRAPHITHO",
+      "width": 2560,
+      "height": 1440,
+      "duration": 31.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261228-232158-f28230/clip_5.mp4"
+    }
+  ],
+  "video_url": "https://raw.githubusercontent.com/lalitdevasi199-hash/Instagram-ai-video-/media/20261228-232158-f28230.mp4",
+  "container_id": "17970068034014304"
+}
