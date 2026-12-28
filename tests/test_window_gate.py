@@ -38,3 +38,11 @@ def test_after_window_defers_to_next_day():
 
 def test_no_post_time_means_always_now():
     assert window_gate(_cfg(post_time=None), at(3, 0)) == ("now", 0.0)
+
+
+def test_never_expiring_token_status_does_not_crash(tmp_path):
+    import json
+    from autoreels.token_refresh import days_until_expiry
+    (tmp_path / "token_status.json").write_text(json.dumps({"expires_at": None, "never_expires": True}))
+    cfg = Config(data=_merge(DEFAULTS, {}), env={"AUTOREELS_DATA_DIR": str(tmp_path)})
+    assert days_until_expiry(cfg) is None

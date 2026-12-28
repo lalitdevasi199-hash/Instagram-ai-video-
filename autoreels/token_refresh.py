@@ -86,7 +86,7 @@ def run_refresh(cfg) -> dict:
 
 def days_until_expiry(cfg) -> float | None:
     st = read_json(cfg.data_dir / "token_status.json", None)
-    if not st:
+    if not st or not st.get("expires_at"):  # never-expiring system-user token: no expiry date to count down to
         return None
     exp = datetime.strptime(st["expires_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     return (exp - datetime.now(timezone.utc)).total_seconds() / 86400
