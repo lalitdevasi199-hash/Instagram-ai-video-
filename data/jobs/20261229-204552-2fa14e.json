@@ -1,0 +1,114 @@
+{
+  "id": "20261229-204552-2fa14e",
+  "status": "waiting",
+  "attempts": 0,
+  "stage": "waiting",
+  "topic": {
+    "title": "Why melting prehistoric Antarctic ice crackles like soda",
+    "angle": "Ancient ice cores trap pressurized air bubbles from up to 800,000 years ago, which violently pop and fizz when dropped in water.",
+    "language": "hi",
+    "source": "Ice core",
+    "context": {
+      "title": "Ice core",
+      "text": "An ice core is a core sample that is typically removed from an ice sheet or a high mountain glacier.  Since the ice forms from the incremental buildup of annual layers of snow, lower layers are older than upper ones, and an ice core contains ice formed over a range of years.  Cores are drilled with hand augers (for shallow holes) or powered drills; they can reach depths of over 3,400 m (11,200 ft), and contain ice up to 800,000 years old.\nThe physical properties of the ice and of material trapped in it can be used to reconstruct the climate and other conditions over the age range of the core. The proportions of different oxygen and hydrogen isotopes provide information about ancient temperatures, and the air trapped in tiny bubbles can be analysed to determine the level of atmospheric gases such as carbon dioxide.  Since heat flow in a large ice sheet is very slow, the borehole temperature is another indicator of temperature in the past.  This data can be combined to find the climate model that best fits all the available data.\nImpurities in ice cores may depend on location.  Coastal areas are more likely to include material of marine origin, such as sea salt ions.  Greenland ice cores...",
+      "url": "https://en.wikipedia.org/wiki/Ice_core"
+    }
+  },
+  "errors": [],
+  "updated_at": "2026-12-29T20:47:33Z",
+  "script": {
+    "title": "अंटार्कटिका की बर्फ से सोडा जैसी आवाज़ क्यों आती है?",
+    "language": "hi",
+    "style": "curious, scientific",
+    "scenes": [
+      {
+        "narration": "अंटार्कटिका की यह प्राचीन बर्फ सोडा की तरह क्यों चटकती है?",
+        "visual_query": "melting ice fizzing"
+      },
+      {
+        "narration": "तीन हज़ार मीटर गहराई से निकाली गई इस बर्फ में हवा के बुलबुले कैद हैं।",
+        "visual_query": "antarctic ice core"
+      },
+      {
+        "narration": "यह हवा करीब आठ लाख साल पुरानी है, जो भारी दबाव में जमी थी।",
+        "visual_query": "microscopic air bubbles"
+      },
+      {
+        "narration": "पिघलते ही ये बुलबुले फूटते हैं, और आप सीधे इतिहास की आवाज़ सुनते हैं।",
+        "visual_query": "ice melting water"
+      }
+    ]
+  },
+  "caption": {
+    "title": "अंटार्कटिका की बर्फ से सोडा जैसी आवाज़ क्यों आती है?",
+    "body": "अंटार्कटिका की 8 लाख साल पुरानी prehistoric Antarctic ice पिघलते ही soda fizz जैसी आवाज़ क्यों करती है?\n3,000 मीटर गहराई में high pressure पर कैद ancient air bubbles पिघलते ही फूटते हैं।\nक्या आप लाखों साल पुराने इतिहास की इस हवा को सुनना चाहेंगे?",
+    "hashtags": [
+      "#sciencefacts",
+      "#earthscience",
+      "#antarctica",
+      "#glacierice",
+      "#ancientice"
+    ],
+    "keywords": [
+      "antarctic ice crackling sound",
+      "why glacier ice pops like soda",
+      "prehistoric ice bubbles antarctica",
+      "melting ancient ice sounds",
+      "800000 year old antarctica ice"
+    ],
+    "text": "अंटार्कटिका की बर्फ से सोडा जैसी आवाज़ क्यों आती है?\n\nअंटार्कटिका की 8 लाख साल पुरानी prehistoric Antarctic ice पिघलते ही soda fizz जैसी आवाज़ क्यों करती है?\n3,000 मीटर गहराई में high pressure पर कैद ancient air bubbles पिघलते ही फूटते हैं।\nक्या आप लाखों साल पुराने इतिहास की इस हवा को सुनना चाहेंगे?\n\n#sciencefacts #earthscience #antarctica #glacierice #ancientice"
+  },
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "hi-IN-MadhurNeural",
+    "seconds": 23.47
+  },
+  "video": {
+    "seconds": 24.07,
+    "bytes": 13806175
+  },
+  "clips": [
+    {
+      "source": "pixabay",
+      "id": "154726",
+      "page_url": "https://pixabay.com/videos/id-154726/",
+      "creator": "Gylfi",
+      "width": 2560,
+      "height": 1440,
+      "duration": 8.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261229-204552-2fa14e/clip_0.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "21",
+      "page_url": "https://pixabay.com/videos/id-21/",
+      "creator": "DistillVideos",
+      "width": 1280,
+      "height": 720,
+      "duration": 45.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261229-204552-2fa14e/clip_1.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "21617",
+      "page_url": "https://pixabay.com/videos/id-21617/",
+      "creator": "allinonemovie",
+      "width": 1280,
+      "height": 720,
+      "duration": 42.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261229-204552-2fa14e/clip_2.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "3147",
+      "page_url": "https://pixabay.com/videos/id-3147/",
+      "creator": "Life-Of-Vids",
+      "width": 1280,
+      "height": 720,
+      "duration": 31.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261229-204552-2fa14e/clip_3.mp4"
+    }
+  ],
+  "video_url": "https://raw.githubusercontent.com/lalitdevasi199-hash/Instagram-ai-video-/media/20261229-204552-2fa14e.mp4",
+  "container_id": "17970310590014304"
+}
