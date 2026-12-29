@@ -1,8 +1,8 @@
 {
   "id": "20261228-232158-f28230",
-  "status": "waiting",
-  "attempts": 0,
-  "stage": "waiting",
+  "status": "published",
+  "attempts": 1,
+  "stage": "done",
   "topic": {
     "title": "How a wild orangutan treated its own wound with medicinal plants",
     "angle": "Scientists observed a wild orangutan chewing a known medicinal plant into a paste and bandaging its facial wound until it healed completely.",
@@ -15,7 +15,7 @@
     }
   },
   "errors": [],
-  "updated_at": "2026-12-28T23:25:58Z",
+  "updated_at": "2026-12-29T14:00:12Z",
   "script": {
     "title": "जंगली orangutan ने किया खुद का इलाज",
     "language": "hi",
@@ -129,5 +129,7 @@
     }
   ],
   "video_url": "https://raw.githubusercontent.com/lalitdevasi199-hash/Instagram-ai-video-/media/20261228-232158-f28230.mp4",
-  "container_id": "17970068034014304"
+  "container_id": "17970068034014304",
+  "media_id": "17996816982072782",
+  "permalink": "https://www.instagram.com/reel/DhgrYYGzdLK/"
 }
