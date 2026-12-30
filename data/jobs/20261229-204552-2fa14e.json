@@ -1,8 +1,8 @@
 {
   "id": "20261229-204552-2fa14e",
-  "status": "waiting",
-  "attempts": 0,
-  "stage": "waiting",
+  "status": "published",
+  "attempts": 1,
+  "stage": "done",
   "topic": {
     "title": "Why melting prehistoric Antarctic ice crackles like soda",
     "angle": "Ancient ice cores trap pressurized air bubbles from up to 800,000 years ago, which violently pop and fizz when dropped in water.",
@@ -15,7 +15,7 @@
     }
   },
   "errors": [],
-  "updated_at": "2026-12-29T20:47:33Z",
+  "updated_at": "2026-12-30T14:00:11Z",
   "script": {
     "title": "अंटार्कटिका की बर्फ से सोडा जैसी आवाज़ क्यों आती है?",
     "language": "hi",
@@ -110,5 +110,7 @@
     }
   ],
   "video_url": "https://raw.githubusercontent.com/lalitdevasi199-hash/Instagram-ai-video-/media/20261229-204552-2fa14e.mp4",
-  "container_id": "17970310590014304"
+  "container_id": "17970310590014304",
+  "media_id": "18127427524940222",
+  "permalink": "https://www.instagram.com/reel/Dhi-DLztRHr/"
 }
