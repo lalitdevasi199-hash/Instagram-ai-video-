@@ -1,0 +1,126 @@
+{
+  "id": "20261231-101613-fd99ad",
+  "status": "published",
+  "attempts": 1,
+  "stage": "done",
+  "topic": {
+    "title": "New Year 2027 motivation",
+    "angle": "Hindi (Devanagari) motivational Happy New Year message for 2027: leave the past behind, small daily habits, discipline, believe in yourself. Warm, energetic, inspiring tone, speak directly to the viewer, end with a strong call to start today. No statistics or factual claims.",
+    "language": "hi",
+    "source": "manual",
+    "context": null
+  },
+  "errors": [],
+  "updated_at": "2026-12-31T14:00:09Z",
+  "script": {
+    "title": "नया साल 2027: अब बदलो अपनी जिंदगी",
+    "language": "hi",
+    "style": "cinematic, energetic",
+    "scenes": [
+      {
+        "narration": "साल दो हजार सत्ताईस आ गया है, पर क्या तुम तैयार हो?",
+        "visual_query": "futuristic new year countdown"
+      },
+      {
+        "narration": "बीता हुआ कल भूल जाओ, उसकी कोई कीमत नहीं बची है।",
+        "visual_query": "dark stormy ocean waves"
+      },
+      {
+        "narration": "रोज की छोटी आदतें ही तुम्हारी असली ताकत बनती हैं।",
+        "visual_query": "person running morning park"
+      },
+      {
+        "narration": "खुद पर भरोसा रखो और अनुशासन की डोर कभी मत छोड़ो।",
+        "visual_query": "determined athlete training hard"
+      },
+      {
+        "narration": "कल का इंतजार मत करो, अपनी इस नई शुरुआत को आज ही से लिखो।",
+        "visual_query": "sunrise over mountain peak"
+      }
+    ]
+  },
+  "caption": {
+    "title": "नया साल 2027: अब बदलो अपनी जिंदगी",
+    "body": "नया साल 2027 आ गया है और अब अपनी जिंदगी बदलने का सही समय है। छोटी आदतें और अनुशासन ही आपको मंजिल तक पहुंचाएंगे। क्या आपने इस साल के लिए कोई एक संकल्प लिया है?",
+    "hashtags": [
+      "#NewYear2027",
+      "#Motivation",
+      "#LifeGoals",
+      "#DailyHabits",
+      "#SelfImprovement"
+    ],
+    "keywords": [
+      "New Year 2027 motivation",
+      "change your life habits",
+      "daily discipline tips",
+      "new beginning inspiration",
+      "personal growth mindset"
+    ],
+    "text": "नया साल 2027: अब बदलो अपनी जिंदगी\n\nनया साल 2027 आ गया है और अब अपनी जिंदगी बदलने का सही समय है। छोटी आदतें और अनुशासन ही आपको मंजिल तक पहुंचाएंगे। क्या आपने इस साल के लिए कोई एक संकल्प लिया है?\n\n#NewYear2027 #Motivation #LifeGoals #DailyHabits #SelfImprovement"
+  },
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "hi-IN-MadhurNeural",
+    "seconds": 24.67
+  },
+  "video": {
+    "seconds": 25.27,
+    "bytes": 13519632
+  },
+  "clips": [
+    {
+      "source": "pixabay",
+      "id": "296958",
+      "page_url": "https://pixabay.com/videos/id-296958/",
+      "creator": "engrahmad2653",
+      "width": 1080,
+      "height": 1920,
+      "duration": 25.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261231-101613-fd99ad/clip_0.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "4754",
+      "page_url": "https://pixabay.com/videos/id-4754/",
+      "creator": "Life-Of-Vids",
+      "width": 1280,
+      "height": 720,
+      "duration": 40.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261231-101613-fd99ad/clip_1.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "206294",
+      "page_url": "https://pixabay.com/videos/id-206294/",
+      "creator": "Shravan1991",
+      "width": 720,
+      "height": 1280,
+      "duration": 15.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261231-101613-fd99ad/clip_2.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "10809",
+      "page_url": "https://pixabay.com/videos/id-10809/",
+      "creator": "Coverr-Free-Footage",
+      "width": 1280,
+      "height": 720,
+      "duration": 12.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261231-101613-fd99ad/clip_3.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "277097",
+      "page_url": "https://pixabay.com/videos/id-277097/",
+      "creator": "vecax",
+      "width": 1280,
+      "height": 720,
+      "duration": 18.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20261231-101613-fd99ad/clip_4.mp4"
+    }
+  ],
+  "video_url": "https://raw.githubusercontent.com/lalitdevasi199-hash/Instagram-ai-video-/media/20261231-101613-fd99ad.mp4",
+  "container_id": "17970759588014304",
+  "media_id": "18677416333026460",
+  "permalink": "https://www.instagram.com/reel/DhnAH_wSw5S/"
+}
