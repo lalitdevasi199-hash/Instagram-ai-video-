@@ -73,8 +73,8 @@ def window_gate(cfg: Config, now: datetime | None = None) -> tuple[str, float]:
     return "defer", (start + timedelta(days=1) - now).total_seconds()
 
 
-def _new_job(cfg: Config, state: State, svc: Services) -> dict:
-    topic = svc.pick_topic(cfg, svc.llm, state)
+def _new_job(cfg: Config, state: State, svc: Services, custom_topic: dict | None = None) -> dict:
+    topic = custom_topic or svc.pick_topic(cfg, svc.llm, state)
     job = {"id": state.new_job_id(), "status": "new", "attempts": 0, "stage": "topic", "topic": topic, "errors": []}
     state.reserve_topic(topic["title"], job["id"], topic["language"], topic["source"])
     state.save_job(job)
@@ -214,7 +214,7 @@ def _finish(cfg: Config, state: State, svc: Services, job: dict, media_id: str, 
 
 
 def run_once(cfg: Config, state: State, svc: Services, *, dry_run: bool = False, force: bool = False,
-             respect_window: bool = False) -> dict:
+             respect_window: bool = False, topic: str = "", angle: str = "") -> dict:
     """Run one pass. Returns {'status': 'published'|'rendered'|'skipped'|'failed', ...}."""
     require_binaries()
     max_attempts = cfg["publishing"]["max_attempts_per_job"]
@@ -227,12 +227,16 @@ def run_once(cfg: Config, state: State, svc: Services, *, dry_run: bool = False,
         log.info("Already published %d Reel(s) today (limit %d). Nothing to do.", state.published_today_count(), cfg["posts_per_day"])
         return {"status": "skipped", "reason": "daily limit reached"}
 
-    job = None if dry_run else state.pending_job(max_attempts)
+    job = None if (dry_run or topic) else state.pending_job(max_attempts)  # a hand-picked topic always starts a fresh job
     try:
         if job:
             log.info("Resuming job %s (stage=%s, attempt %d/%d)", job["id"], job.get("stage"), job["attempts"] + 1, max_attempts)
         else:
-            job = _new_job(cfg, state, svc)
+            custom = None
+            if topic:
+                lang = cfg["language_mode"] if cfg["language_mode"] != "auto" else cfg["languages"][0]
+                custom = {"title": topic, "angle": angle, "language": lang, "source": "manual", "context": None}
+            job = _new_job(cfg, state, svc, custom)
         job["attempts"] += 1
         job["status"] = "in_progress"
         state.save_job(job)

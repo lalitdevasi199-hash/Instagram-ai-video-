@@ -46,3 +46,4 @@ def test_never_expiring_token_status_does_not_crash(tmp_path):
     (tmp_path / "token_status.json").write_text(json.dumps({"expires_at": None, "never_expires": True}))
     cfg = Config(data=_merge(DEFAULTS, {}), env={"AUTOREELS_DATA_DIR": str(tmp_path)})
     assert days_until_expiry(cfg) is None
+

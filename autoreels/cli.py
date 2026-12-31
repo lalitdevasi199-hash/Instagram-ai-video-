@@ -48,7 +48,8 @@ def cmd_run(args) -> int:
         notify(cfg, "AutoReels: setup problem", redact(str(e)), priority="high", tags=["warning"])
         _summary(f"### AutoReels\n:x: Setup problem: {redact(str(e))}")
         return 1
-    result = run_once(cfg, state, svc, dry_run=args.dry_run, force=args.force, respect_window=args.respect_window)
+    result = run_once(cfg, state, svc, dry_run=args.dry_run, force=args.force, respect_window=args.respect_window,
+                          topic=args.topic, angle=args.angle)
     log.info("Result: %s", result)
     icon = {"published": ":white_check_mark:", "rendered": ":movie_camera:", "skipped": ":zzz:", "waiting": ":hourglass:", "failed": ":x:"}.get(result["status"], "")
     _summary(f"### AutoReels {icon} {result['status']}\n"
@@ -110,6 +111,8 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("run", help="create and publish today's Reel")
     r.add_argument("--dry-run", action="store_true", help="make the video but do not publish or change history")
     r.add_argument("--respect-window", action="store_true", help="hold a ready Reel until the best posting time (publishing.post_time)")
+    r.add_argument("--topic", default="", help="make a Reel about this exact topic instead of auto-picking one")
+    r.add_argument("--angle", default="", help="optional angle/tone for --topic")
     r.add_argument("--force", action="store_true", help="ignore the posts-per-day guard")
     r.set_defaults(fn=cmd_run)
     d = sub.add_parser("doctor", help="check keys, tools and connectivity")

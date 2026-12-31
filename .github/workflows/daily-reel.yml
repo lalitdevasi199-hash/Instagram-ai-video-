@@ -16,6 +16,18 @@ on:
         description: "Post even if a Reel was already posted today"
         type: boolean
         default: false
+      topic:
+        description: "Optional: make the Reel about THIS topic (English words work best for footage), instead of auto-picking"
+        type: string
+        default: ""
+      angle:
+        description: "Optional: tone/angle for that topic"
+        type: string
+        default: ""
+      wait_for_best_time:
+        description: "Hold the finished Reel until the best posting time (config post_time) instead of posting right away"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # commit history + push the temporary `media` branch
@@ -62,12 +74,14 @@ jobs:
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          INPUT_TOPIC: ${{ github.event.inputs.topic }}
+          INPUT_ANGLE: ${{ github.event.inputs.angle }}
         run: |
           ARGS=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ "${{ github.event.inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
-          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS="$ARGS --respect-window"; fi
-          python -m autoreels run $ARGS
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.wait_for_best_time }}" = "true" ]; then ARGS="$ARGS --respect-window"; fi
+          python -m autoreels run $ARGS --topic "$INPUT_TOPIC" --angle "$INPUT_ANGLE"
 
       - name: Save history and logs to the repo
         if: always() && github.event.inputs.dry_run != 'true'
