@@ -1,0 +1,128 @@
+{
+  "id": "20270101-205204-07f43e",
+  "status": "waiting",
+  "attempts": 0,
+  "stage": "waiting",
+  "topic": {
+    "title": "Why the Sun emits more green light than any other color",
+    "angle": "The peak radiation of our Sun is actually in the green wavelength, but human eyes perceive it as white because all colors are blended together.",
+    "language": "hi",
+    "source": "Green",
+    "context": {
+      "title": "Solar irradiance",
+      "text": "Solar irradiance is the power per unit area (surface power density) received from the Sun in the form of electromagnetic radiation in the wavelength range of the measuring instrument. Solar irradiance is measured in watts per square metre (W/m2) in SI units.\nSolar irradiance is often integrated over a given time period in order to report the radiant energy emitted into the surrounding environment (joule per square metre, J/m2) during that time period. This integrated solar irradiance is called solar irradiation, solar radiation, solar exposure, solar insolation, or insolation.\nIrradiance may be measured in space or at the Earth's surface after atmospheric absorption and scattering. Irradiance in space is a function of distance from the Sun, the solar cycle, and cross-cycle changes. Irradiance on the Earth's surface additionally depends on the tilt of the measuring surface, the height of the Sun above the horizon, and atmospheric conditions. Solar irradiance affects plant metabolism and animal behavior.\nThe study and measurement of solar irradiance has several important applications, including the prediction of energy generation from solar power plants, the heating and cooling loads...",
+      "url": "https://en.wikipedia.org/wiki/Solar_irradiance"
+    }
+  },
+  "errors": [],
+  "updated_at": "2027-01-01T20:55:14Z",
+  "script": {
+    "title": "सूरज असल में हरा है",
+    "language": "hi",
+    "style": "cinematic, surprising",
+    "scenes": [
+      {
+        "narration": "सूरज असल में सबसे ज्यादा हरी रोशनी छोड़ता है।",
+        "visual_query": "sun close up space"
+      },
+      {
+        "narration": "लेकिन फिर भी हमें सूरज सफेद क्यों दिखाई देता है?",
+        "visual_query": "bright sun rays"
+      },
+      {
+        "narration": "विज्ञान के अनुसार सूरज की सारी किरणें मिलकर एक हो जाती हैं।",
+        "visual_query": "rainbow light prism"
+      },
+      {
+        "narration": "हमारी आँखें इन सभी रंगों को एक साथ देखती हैं।",
+        "visual_query": "human eye macro"
+      },
+      {
+        "narration": "इसीलिए हरा रंग छिप जाता है और सूरज सफेद नजर आता है।",
+        "visual_query": "white sun sky"
+      }
+    ]
+  },
+  "caption": {
+    "title": "सूरज असल में हरा है",
+    "body": "Science facts के अनुसार Sun peak wavelength पर सबसे ज्यादा green light emit करता है।\nलेकिन सभी visible colors एक साथ मिलने की वजह से हमारी आँखें इसे pure white देखती हैं।\nक्या आपको इस वीडियो से पहले सूरज का यह scientific secret पता था?",
+    "hashtags": [
+      "#SpaceScience",
+      "#ScienceFacts",
+      "#SunColor",
+      "#AstronomyFacts",
+      "#SolarPhysics"
+    ],
+    "keywords": [
+      "real color of the sun",
+      "why sun looks white",
+      "sun emits green light",
+      "solar spectrum explained",
+      "is the sun actually green"
+    ],
+    "text": "सूरज असल में हरा है\n\nScience facts के अनुसार Sun peak wavelength पर सबसे ज्यादा green light emit करता है।\nलेकिन सभी visible colors एक साथ मिलने की वजह से हमारी आँखें इसे pure white देखती हैं।\nक्या आपको इस वीडियो से पहले सूरज का यह scientific secret पता था?\n\n#SpaceScience #ScienceFacts #SunColor #AstronomyFacts #SolarPhysics"
+  },
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "hi-IN-MadhurNeural",
+    "seconds": 24.65
+  },
+  "video": {
+    "seconds": 25.27,
+    "bytes": 16451035
+  },
+  "clips": [
+    {
+      "source": "pixabay",
+      "id": "15779",
+      "page_url": "https://pixabay.com/videos/id-15779/",
+      "creator": "Felix-Mittermeier",
+      "width": 2560,
+      "height": 1440,
+      "duration": 6.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20270101-205204-07f43e/clip_0.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "9491",
+      "page_url": "https://pixabay.com/videos/id-9491/",
+      "creator": "chayka1270",
+      "width": 1280,
+      "height": 720,
+      "duration": 13.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20270101-205204-07f43e/clip_1.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "3220",
+      "page_url": "https://pixabay.com/videos/id-3220/",
+      "creator": "Luiz-Jorge-Artista",
+      "width": 1280,
+      "height": 720,
+      "duration": 10.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20270101-205204-07f43e/clip_2.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "34848",
+      "page_url": "https://pixabay.com/videos/id-34848/",
+      "creator": "BlenderTimer",
+      "width": 1280,
+      "height": 720,
+      "duration": 8.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20270101-205204-07f43e/clip_3.mp4"
+    },
+    {
+      "source": "pixabay",
+      "id": "3520",
+      "page_url": "https://pixabay.com/videos/id-3520/",
+      "creator": "KlausHausmann",
+      "width": 1280,
+      "height": 720,
+      "duration": 60.0,
+      "path": "/home/runner/work/Instagram-ai-video-/Instagram-ai-video-/out/20270101-205204-07f43e/clip_4.mp4"
+    }
+  ],
+  "video_url": "https://raw.githubusercontent.com/lalitdevasi199-hash/Instagram-ai-video-/media/20270101-205204-07f43e.mp4",
+  "container_id": "17971291881014304"
+}
